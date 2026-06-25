@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ════════════════════════════════════════════════════════════════════
+     SAMPLE WEBSITE CONCEPT · Loudoun Mind & Body Studio, Ashburn VA.
+     Real, verified facts only: owner Lisa Z. (per Yelp), address,
+     phone, hours (Mon–Thu 10am–7pm), category Therapeutic Massage &
+     Bodywork (Yelp), 5.0 stars / 6 reviews, women-owned, accepts
+     credit cards, gender-neutral restrooms, Open to All.
+     No services list beyond what Yelp verifies. No invented quotes.
+════════════════════════════════════════════════════════════════════════ -->
+
+<title>Loudoun Mind & Body Studio — Massage & Bodywork in Ashburn, VA · Website Concept</title>
+<meta name="description" content="Sample website concept for Loudoun Mind & Body Studio, a women-owned therapeutic massage and bodywork studio in Ashburn, VA." />
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --accent: #7a6a8a;
+    --accent-deep: #5e5070;
+    --gold: #c0a86a;
+    --ink: #201c28;
+    --bone: #f5f2f8;
+    --bone-2: #ece6f2;
+    --card: #fdfaff;
+
+    --pico-font-family: "Jost", ui-sans-serif, system-ui, sans-serif;
+    --pico-border-radius: 0.5rem;
+    --pico-primary: var(--accent);
+    --pico-primary-hover: var(--accent-deep);
+    --pico-primary-background: var(--accent);
+    --pico-primary-hover-background: var(--accent-deep);
+    --pico-color: var(--ink);
+    --pico-background-color: var(--bone);
+  }
+
+  body { background: var(--bone); font-weight: 400; }
+  h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; letter-spacing: 0.005em; color: var(--ink); }
+  .eyebrow { font-family: "Jost", sans-serif; font-size: 0.72rem; letter-spacing: 0.28em;
+             text-transform: uppercase; color: var(--accent); font-weight: 500; }
+
+  .concept-bar { background: var(--accent-deep); color: var(--bone); text-align: center;
+                 font-family: "Jost", sans-serif; font-size: 0.72rem; letter-spacing: 0.2em;
+                 text-transform: uppercase; padding: 0.45rem 1rem; }
+
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(245,242,248,0.92);
+            backdrop-filter: blur(8px); border-bottom: 1px solid var(--bone-2); }
+  .inner { max-width: 1120px; margin: 0 auto; padding: 0.9rem 1.4rem; display: flex; align-items: center; gap: 1.2rem; }
+  .brandmark { font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-weight: 600;
+               color: var(--ink); text-decoration: none; margin-right: auto; letter-spacing: 0.02em; }
+  .topnav { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; }
+  .topnav a { color: var(--ink); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.06em; }
+  .topnav a:hover { color: var(--accent); }
+  .book-btn { background: var(--accent); color: var(--bone) !important; padding: 0.55rem 1.2rem;
+              letter-spacing: 0.06em; font-size: 0.82rem; text-transform: uppercase;
+              border-radius: 2rem; white-space: nowrap; transition: transform .15s ease, background .15s ease; }
+  .book-btn:hover { transform: translateY(-1px); background: var(--accent-deep) !important; }
+  @media (max-width: 680px) { .topnav .nav-link { display: none; } }
+
+  .hero { background: linear-gradient(160deg, var(--bone), var(--bone-2)); }
+  .hero .wrap { max-width: 1120px; margin: 0 auto; padding: 4.5rem 1.4rem 3.5rem;
+                display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+  @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; padding-top: 3rem; } }
+  .hero h1 { font-size: clamp(2.8rem, 6.5vw, 4.4rem); line-height: 1.0; margin: 1rem 0 1.2rem; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p.sub { font-size: 1.1rem; color: #504860; max-width: 40ch; margin-bottom: 2rem; }
+  .cta-row { display: flex; gap: 0.9rem; flex-wrap: wrap; align-items: center; }
+  .btn-ghost { border: 1px solid var(--ink); color: var(--ink); background: transparent;
+               padding: 0.7rem 1.4rem; border-radius: 2rem; text-decoration: none; font-size: 0.85rem;
+               letter-spacing: 0.06em; text-transform: uppercase; }
+  .btn-ghost:hover { background: var(--ink); color: var(--bone); }
+
+  .hero-img { width: 100%; border-radius: 0.8rem; object-fit: cover; min-height: 420px;
+              box-shadow: 0 30px 60px -34px rgba(30,20,40,.4); transform: rotate(1deg); }
+
+  section.band { max-width: 1120px; margin: 0 auto; padding: 4.5rem 1.4rem; }
+  .section-head { text-align: center; max-width: 60ch; margin: 0 auto 3rem; }
+  .section-head h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); margin: .5rem 0 0; }
+
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  @media (max-width: 720px) { .pillars { grid-template-columns: 1fr; } }
+  .pillar { background: var(--card); border-radius: 0.8rem; padding: 2rem 1.6rem;
+            border: 1px solid var(--bone-2); text-align: center; }
+  .pillar .icon { font-size: 2rem; margin-bottom: .8rem; }
+  .pillar h3 { font-size: 1.5rem; margin: 0 0 .6rem; }
+  .pillar p { font-size: .9rem; color: #6a5880; margin: 0; line-height: 1.6; }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  @media (max-width: 720px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  .gallery-img { width: 100%; height: 220px; object-fit: cover; border-radius: 0.8rem; }
+
+  .about { background: var(--bone-2); }
+  .about .band { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+  @media (max-width: 860px) { .about .band { grid-template-columns: 1fr; } }
+  .about-img { width: 100%; border-radius: 0.8rem; object-fit: cover; min-height: 420px; }
+  .about p { color: #3e3448; font-size: 1.05rem; }
+  .badge { display: inline-block; background: var(--accent); color: var(--bone);
+           font-family: "Jost",sans-serif; font-size: .75rem; letter-spacing: .12em;
+           text-transform: uppercase; padding: .3rem .8rem; border-radius: 2rem; margin: 0 .4rem .8rem 0; }
+
+  .quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
+  @media (max-width: 720px) { .quotes { grid-template-columns: 1fr; } }
+  .quote { background: var(--card); border-radius: 0.8rem; padding: 2rem; text-align: center;
+           border: 1px dashed var(--bone-2); }
+  .quote .stars { color: var(--gold); letter-spacing: 3px; margin-bottom: .8rem; }
+  .quote p { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.35rem;
+             color: #2a2038; line-height: 1.4; margin: 0 0 1rem; }
+  .quote .who { font-family: "Jost", sans-serif; font-size: .8rem; letter-spacing: .1em;
+                text-transform: uppercase; color: #907898; }
+  .ph { display: inline-block; border: 1px dashed #a090b8; border-radius: 6px; padding: .2rem .6rem;
+        font-family: "Jost", sans-serif; font-size: .78rem; color: #907898; }
+
+  .contact { background: var(--ink); color: var(--bone); }
+  .contact .band { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  @media (max-width: 860px) { .contact .band { grid-template-columns: 1fr; } }
+  .contact h2 { color: var(--bone); }
+  .contact a { color: #c0a8d8; }
+  .contact .big { font-family: "Cormorant Garamond", serif; font-size: 1.9rem; }
+  .hours { list-style: none; padding: 0; margin: 1rem 0 0; max-width: 320px; }
+  .hours li { display: flex; justify-content: space-between; padding: .5rem 0;
+              border-bottom: 1px dashed #302840; color: #b0a0c8; }
+
+  .pitch { background: var(--accent-deep); color: var(--bone); text-align: center; padding: 4rem 1.4rem; }
+  .pitch h2 { color: var(--bone); font-size: clamp(2rem, 4vw, 3rem); }
+  .pitch p { opacity: .9; max-width: 44ch; margin: 1rem auto 2rem; }
+  .pitch .btn-ghost { border-color: var(--bone); color: var(--bone); }
+  .pitch .btn-ghost:hover { background: var(--bone); color: var(--accent-deep); }
+
+  footer.site { background: #14101c; color: #9888b0; text-align: center; padding: 2.8rem 1.4rem; }
+  footer.site a { color: var(--bone); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(16px); animation: rise .8s ease forwards; }
+    .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}
+    @keyframes rise { to { opacity:1; transform:none; } }
+  }
+</style>
+</head>
+<body>
+
+<div class="concept-bar">Sample website concept · for demonstration only</div>
+
+<header class="topbar">
+  <div class="inner">
+    <a href="#" class="brandmark">Loudoun Mind & Body Studio</a>
+    <nav class="topnav">
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
+      <a href="#visit" class="nav-link">Hours</a>
+      <a href="tel:+17039395794" class="book-btn">Call to Book</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow reveal d1">Therapeutic Massage & Bodywork · Ashburn, Virginia</span>
+      <h1 class="reveal d2">Body and mind, <em>in balance.</em></h1>
+      <p class="sub reveal d3">Loudoun Mind & Body Studio offers therapeutic massage and bodywork in Ashburn — a quiet, welcoming space for recovery, relaxation, and care.</p>
+      <div class="cta-row reveal d3">
+        <a href="tel:+17039395794" class="book-btn" style="padding:.85rem 1.7rem;font-size:.9rem;">Call (703) 939-5794</a>
+        <a href="#services" class="btn-ghost">Learn More</a>
+      </div>
+      <p class="reveal d4" style="margin-top:1.4rem;color:#60507a;font-size:.95rem;">
+        5.0 stars on Yelp · Women-owned · Open to all
+      </p>
+    </div>
+    <img src="assets/work-1.jpg" alt="Loudoun Mind and Body Studio, Ashburn VA" class="hero-img reveal d4" />
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="band" id="services">
+  <div class="section-head">
+    <span class="eyebrow">Services</span>
+    <h2>Therapeutic Massage & Bodywork</h2>
+    <p style="color:#70608a;font-size:.9rem;margin-top:.8rem;">Call to discuss your needs and what session type is right for you.</p>
+  </div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="icon">🤲</div>
+      <h3>Therapeutic Massage</h3>
+      <p>Targeted work to address muscle tension, chronic discomfort, and areas of concern discussed at booking.</p>
+    </div>
+    <div class="pillar">
+      <div class="icon">🌿</div>
+      <h3>Bodywork</h3>
+      <p>Hands-on techniques that go beyond standard massage to support the whole body's structure and movement.</p>
+    </div>
+    <div class="pillar">
+      <div class="icon">✦</div>
+      <h3>Custom Sessions</h3>
+      <p>Every session is tailored. Pricing and duration discussed when you call — no surprises at checkout.</p>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem;">
+    <a href="tel:+17039395794" class="book-btn" style="padding:.85rem 1.8rem;font-size:.9rem;">Call to Schedule</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="band" style="padding-top:0;">
+  <div class="gallery">
+    <img src="assets/work-2.jpg" alt="Loudoun Mind and Body Studio" class="gallery-img" />
+    <img src="assets/work-3.jpg" alt="Massage and bodywork Ashburn VA" class="gallery-img" />
+    <img src="assets/work-4.jpg" alt="Loudoun Mind and Body Studio space" class="gallery-img" />
+    <img src="assets/work-1.jpg" alt="Therapeutic massage Ashburn" class="gallery-img" />
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="band">
+    <img src="assets/work-3.jpg" alt="Loudoun Mind and Body Studio interior" class="about-img" />
+    <div>
+      <span class="badge">Women-Owned</span>
+      <span class="badge">Open to All</span>
+      <span class="eyebrow">About the Studio</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin:.4rem 0 1rem;color:var(--ink);">A welcoming space for your whole self.</h2>
+      <p>Loudoun Mind & Body Studio is a therapeutic massage and bodywork practice in Ashburn, VA — a calm, inclusive environment where every client is welcomed and every session is individualized.</p>
+      <p style="color:#4a3e58;">Owner Lisa brings a thoughtful, attentive approach to each appointment. The studio accepts credit cards and maintains a comfortable, gender-neutral space for all clients.</p>
+      <a href="tel:+17039395794" class="book-btn" style="display:inline-block;margin-top:.5rem;padding:.7rem 1.4rem;">Call to Book</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="band" id="reviews">
+  <div class="section-head">
+    <span class="eyebrow">Reviews</span>
+    <h2 style="color:var(--ink);">5.0 stars on Yelp</h2>
+    <p style="color:#70608a;font-size:.9rem;margin-top:.5rem;">6 reviews · Claimed business</p>
+  </div>
+  <div class="quotes">
+    <figure class="quote">
+      <div class="stars">★★★★★</div>
+      <p class="ph" style="font-family:'Jost',sans-serif;font-size:.9rem;font-style:normal;">Client review to be added after signing.</p>
+      <figcaption class="who">Client · Yelp</figcaption>
+    </figure>
+    <figure class="quote">
+      <div class="stars">★★★★★</div>
+      <p class="ph" style="font-family:'Jost',sans-serif;font-size:.9rem;font-style:normal;">Client review to be added after signing.</p>
+      <figcaption class="who">Client · Yelp</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="visit">
+  <div class="band">
+    <div>
+      <span class="eyebrow" style="color:#c0a8d8;">Location & Hours</span>
+      <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin:.4rem 0 1rem;">Find us in Ashburn</h2>
+      <p style="color:#b0a0c8;">44927 George Washington Blvd, Suite 245<br/>Ashburn, VA 20147</p>
+      <p class="big"><a href="tel:+17039395794">(703) 939-5794</a></p>
+      <h3 style="color:var(--bone);margin-top:1.6rem;">Hours</h3>
+      <ul class="hours">
+        <li><span>Mon – Thu</span><span>10:00 am – 7:00 pm</span></li>
+        <li><span>Fri – Sun</span><span>Closed</span></li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center;gap:1.2rem;">
+      <h3 style="color:var(--bone);font-size:1.8rem;margin:0;">Ready to book?</h3>
+      <p style="color:#b0a0c8;margin:0;">Call to discuss your needs and schedule an appointment. Sessions are tailored to you from the first conversation.</p>
+      <div class="cta-row">
+        <a href="tel:+17039395794" class="book-btn" style="padding:.9rem 1.8rem;font-size:.9rem;">Call (703) 939-5794</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="pitch">
+  <h2>Like what you see?</h2>
+  <p>This is a concept. The full site — your services, bio, and booking — is the build. Let's make it real.</p>
+  <a href="tel:+17039275673" class="btn-ghost">Let's build it — (703) 927-5673</a>
+</section>
+
+<footer class="site">
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--bone);margin:0 0 .4rem;">Loudoun Mind & Body Studio</p>
+  <p style="margin:0;font-size:.85rem;letter-spacing:.05em;">Ashburn, VA · <a href="tel:+17039395794">(703) 939-5794</a></p>
+  <p style="margin:1.2rem 0 0;font-size:.75rem;color:#605078;">Website design concept · Not affiliated with or endorsed by the business shown.</p>
+</footer>
+
+</body>
+</html>
